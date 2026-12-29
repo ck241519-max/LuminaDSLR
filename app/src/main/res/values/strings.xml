@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LuminaDSLR</string>
+    <string name="camera_permission_title">Camera Access Required</string>
+    <string name="camera_permission_message">LuminaDSLR needs camera permission to unlock DSLR manual focus, bokeh blur, stabilization, and cinematic color grading.</string>
+    <string name="grant_permission">Enable Camera</string>
+</resources>

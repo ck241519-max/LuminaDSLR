@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/obsidian_bg"
+    android:fitsSystemWindows="true">
+
+    <!-- Main Camera Vertical Stack -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- TOP DSLR STATUS BAR -->
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
+
+            <ImageButton
+                android:id="@+id/btnFlash"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Flash"
+                android:src="@drawable/ic_flash_off" />
+
+            <ImageButton
+                android:id="@+id/btnGrid"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Grid"
+                android:src="@drawable/ic_grid" />
+
+            <ImageButton
+                android:id="@+id/btnHistogram"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Histogram"
+                android:src="@drawable/ic_histogram" />
+
+            <ImageButton
+                android:id="@+id/btnTimer"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Timer"
+                android:src="@drawable/ic_timer" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/btnSteady"
+                style="@style/HudChipButton"
+                android:layout_marginEnd="6dp"
+                android:text="STEADY"
+                android:textColor="@color/accent_emerald" />
+
+            <TextView
+                android:id="@+id/btnAspect"
+                style="@style/HudChipButton"
+                android:layout_marginEnd="6dp"
+                android:text="4:3" />
+
+            <TextView
+                android:id="@+id/btnRaw"
+                style="@style/HudChipButton"
+                android:text="JPG" />
+        </LinearLayout>
+
+        <!-- VIEWFINDER CONTAINER -->
+        <FrameLayout
+            android:id="@+id/viewfinderContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/obsidian_bg"
+            android:clipChildren="true">
+
+            <android.opengl.GLSurfaceView
+                android:id="@+id/glView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <com.lumina.dslr.ui.HudOverlayView
+                android:id="@+id/hudOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <!-- White Shutter Flash Feedback -->
+            <View
+                android:id="@+id/shutterFlash"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0"
+                android:background="#FFFFFF" />
+
+            <!-- Live Exposure Telemetry Strip (top-left of viewfinder) -->
+            <TextView
+                android:id="@+id/txtTelemetry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="10dp"
+                android:background="@drawable/bg_hud_pill"
+                android:fontFamily="monospace"
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="4dp"
+                android:text="ISO 100 · 1/125s · f/2.0"
+                android:textColor="@color/text_primary"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <!-- Live RGB Histogram (top-right of viewfinder) -->
+            <com.lumina.dslr.ui.HistogramView
+                android:id="@+id/histogramView"
+                android:layout_width="112dp"
+                android:layout_height="54dp"
+                android:layout_gravity="top|end"
+                android:layout_margin="10dp"
+                android:visibility="gone" />
+
+            <!-- Active Timer / Steady Wait Indicator -->
+            <TextView
+                android:id="@+id/txtStatusToast"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="46dp"
+                android:background="@drawable/bg_hud_pill_active"
+                android:fontFamily="monospace"
+                android:paddingStart="12dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="4dp"
+                android:textColor="@color/accent_amber"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!-- Center Big Countdown Number -->
+            <TextView
+                android:id="@+id/txtCountdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="monospace"
+                android:shadowColor="#CC000000"
+                android:shadowRadius="16"
+                android:textColor="@color/accent_amber"
+                android:textSize="76sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!-- Bottom Viewfinder Floating Row: Zoom Pills + Before/After Compare -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="10dp">
+
+                <TextView
+                    android:id="@+id/btnPeaking"
+                    style="@style/HudChipButton"
+                    android:text="PEAK"
+                    android:textSize="10sp" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_hud_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp">
+
+                    <TextView
+                        android:id="@+id/btnZoom1"
+                        android:layout_width="32dp"
+                        android:layout_height="24dp"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:text="1x"
+                        android:textColor="@color/accent_amber"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnZoom2"
+                        android:layout_width="32dp"
+                        android:layout_height="24dp"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:text="2x"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnZoom3"
+                        android:layout_width="32dp"
+                        android:layout_height="24dp"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:text="3x"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnZoom5"
+                        android:layout_width="32dp"
+                        android:layout_height="24dp"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:text="5x"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/btnCompare"
+                    style="@style/HudChipButton"
+                    android:text="ORIG"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- EXPANDABLE DSLR CONTROLS DRAWER -->
+        <LinearLayout
+            android:id="@+id/controlDrawer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_panel_drawer"
+            android:orientation="vertical"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="6dp"
+            android:visibility="gone">
+
+            <!-- Primary Horizontal Selector Row (LUTs / Pro Params / Bokeh Modes) -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/drawerPrimaryRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <!-- Secondary Horizontal Selector Row (BG Color Modes / Fine Grade Chips) -->
+            <HorizontalScrollView
+                android:id="@+id/drawerSecondaryScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/drawerSecondaryRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <!-- Precision Slider Row -->
+            <LinearLayout
+                android:id="@+id/drawerSliderRow"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtSliderLabel"
+                    android:layout_width="68dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="APERTURE"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/drawerSlider"
+                    style="@style/DslrSlider"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:valueFrom="0"
+                    android:valueTo="100" />
+
+                <TextView
+                    android:id="@+id/txtSliderValue"
+                    android:layout_width="52dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:gravity="end"
+                    android:text="f/2.0"
+                    android:textColor="@color/accent_amber"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Secondary Mini Controls Row for Bokeh/Grade Reset -->
+            <LinearLayout
+                android:id="@+id/drawerFooterRow"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/txtFooterInfo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="Tap viewfinder to focus &amp; place bokeh"
+                    android:textColor="@color/text_muted"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/btnDrawerReset"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:background="@drawable/bg_hud_pill"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="RESET"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- CAMERA MODE STRIP -->
+        <LinearLayout
+            android:id="@+id/modeStrip"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:background="@color/obsidian_bg"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/modeAuto"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="AUTO"
+                android:textColor="@color/accent_amber"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/modePortrait"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="PORTRAIT"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/modePro"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="PRO"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/modeNight"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="NIGHT"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/modeGrade"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="GRADE"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- BOTTOM SHUTTER DOCK -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:background="@color/obsidian_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp">
+
+            <!-- Last Photo Thumbnail / Studio Editor Launcher -->
+            <FrameLayout
+                android:id="@+id/btnStudioThumb"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_circle_btn"
+                android:padding="2dp">
+
+                <ImageView
+                    android:id="@+id/imgLastThumb"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Open Studio Editor"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_gallery" />
+            </FrameLayout>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- Quick Bokeh Button -->
+            <ImageButton
+                android:id="@+id/btnQuickBokeh"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="14dp"
+                android:background="@drawable/bg_circle_btn"
+                android:contentDescription="Bokeh &amp; BG Color"
+                android:padding="10dp"
+                android:src="@drawable/ic_bokeh" />
+
+            <!-- Tactile DSLR Shutter Button -->
+            <com.lumina.dslr.ui.ShutterButtonView
+                android:id="@+id/btnShutter"
+                android:layout_width="78dp"
+                android:layout_height="78dp" />
+
+            <!-- Quick Color Grade Button -->
+            <ImageButton
+                android:id="@+id/btnQuickGrade"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginStart="14dp"
+                android:background="@drawable/bg_circle_btn"
+                android:contentDescription="Color Grading"
+                android:padding="10dp"
+                android:src="@drawable/ic_tune" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- Flip Camera -->
+            <ImageButton
+                android:id="@+id/btnSwitchCam"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_circle_btn"
+                android:contentDescription="Switch Camera"
+                android:padding="13dp"
+                android:src="@drawable/ic_switch_cam" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Permission Prompt Overlay -->
+    <LinearLayout
+        android:id="@+id/permissionOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/obsidian_bg"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:contentDescription="LuminaDSLR"
+            android:src="@drawable/ic_launcher_foreground" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:fontFamily="monospace"
+            android:text="@string/camera_permission_title"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:text="@string/camera_permission_message"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGrantPermission"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/grant_permission"
+            android:textColor="@color/obsidian_bg"
+            app:backgroundTint="@color/accent_amber"
+            app:cornerRadius="24dp" />
+    </LinearLayout>
+</FrameLayout>

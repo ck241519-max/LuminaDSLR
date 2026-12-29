@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LuminaDSLR" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent_amber</item>
+        <item name="colorOnPrimary">@color/obsidian_bg</item>
+        <item name="colorSecondary">@color/accent_cyan</item>
+        <item name="android:windowBackground">@color/obsidian_bg</item>
+        <item name="android:statusBarColor">@color/obsidian_bg</item>
+        <item name="android:navigationBarColor">@color/obsidian_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowFullscreen">false</item>
+    </style>
+
+    <style name="HudChipButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:background">@drawable/bg_hud_pill</item>
+    </style>
+
+    <style name="DslrSlider" parent="Widget.Material3.Slider">
+        <item name="trackColorActive">@color/accent_amber</item>
+        <item name="trackColorInactive">#33FFFFFF</item>
+        <item name="thumbColor">@color/accent_amber</item>
+        <item name="haloColor">@color/accent_amber_dim</item>
+        <item name="trackHeight">3dp</item>
+        <item name="thumbRadius">7dp</item>
+        <item name="labelBehavior">gone</item>
+    </style>
+</resources>

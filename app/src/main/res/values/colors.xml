@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian_bg">#08090C</color>
+    <color name="panel_bg">#E6111319</color>
+    <color name="surface_elevated">#FF1B1E26</color>
+    <color name="pill_bg">#B3171A22</color>
+    <color name="pill_stroke">#33FFFFFF</color>
+    <color name="accent_amber">#FFF5A623</color>
+    <color name="accent_amber_dim">#40F5A623</color>
+    <color name="accent_emerald">#FF22C55E</color>
+    <color name="accent_cyan">#FF2DD4BF</color>
+    <color name="accent_red">#FFEF4444</color>
+    <color name="text_primary">#FFF8FAFC</color>
+    <color name="text_secondary">#B3CBD5E1</color>
+    <color name="text_muted">#8094A3B8</color>
+    <color name="divider">#1AFFFFFF</color>
+</resources>
